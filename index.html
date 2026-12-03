@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capital Prime Care | Support With Purpose</title>
+<meta name="description" content="Capital Prime Care provides respectful, person-centred support. Your goals, your choices, your life.">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --navy:#142b3b;
+ --gold:#c5a36b;
+ --cream:#f7f5f0;
+ --white:#fff;
+ --text:#33434b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--text);line-height:1.7}
+header{
+ background:white;padding:18px 7%;
+ display:flex;justify-content:space-between;align-items:center;
+ position:sticky;top:0;z-index:100;box-shadow:0 2px 15px #0000000c
+}
+.logo{font-size:18px;font-weight:700;color:var(--navy);letter-spacing:2px}
+.logo span{color:var(--gold)}
+.logo small{display:block;font-size:9px;letter-spacing:4px;font-weight:400}
+nav{display:flex;gap:28px;align-items:center}
+nav a{color:var(--navy);text-decoration:none;font-size:13px;font-weight:600}
+nav a:hover{color:var(--gold)}
+.btn{
+ display:inline-block;background:var(--navy);color:white;
+ padding:14px 25px;text-decoration:none;border-radius:3px;
+ font-weight:600;border:0;cursor:pointer
+}
+.btn:hover{background:#29485b}
+.hero{
+ min-height:620px;background:var(--cream);
+ padding:100px 9%;display:grid;grid-template-columns:1.1fr .9fr;
+ align-items:center;gap:50px
+}
+.eyebrow{color:#a17d48;letter-spacing:3px;font-size:11px;font-weight:700}
+h1,h2,h3{font-family:'Playfair Display',serif;color:var(--navy)}
+h1{font-size:clamp(48px,6vw,76px);line-height:1.12;margin:22px 0}
+h1 em{color:var(--gold)}
+.hero p{max-width:520px;font-size:16px}
+.hero .btn{margin-top:30px}
+.hero-image{
+ min-height:390px;background:linear-gradient(145deg,#d7dfd5,#9eaf9e);
+ display:flex;align-items:flex-end;padding:35px;
+ position:relative;overflow:hidden
+}
+.hero-image:before{
+ content:"";position:absolute;width:260px;height:260px;
+ background:#c6a879;border-radius:50%;top:30px;right:40px
+}
+.hero-message{
+ position:relative;background:white;padding:28px;
+ max-width:270px;font-family:'Playfair Display',serif;
+ font-size:21px;color:var(--navy)
+}
+.status{font-size:11px;margin-top:20px;color:#80643c}
+.features{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ background:var(--navy);padding:35px 9%;color:white;gap:30px
+}
+.features h3{color:white;font-size:20px}
+.features p{font-size:12px;color:#d1d9dd}
+section.content{padding:90px 9%}
+.heading{text-align:center;max-width:650px;margin:0 auto 45px}
+.heading h2{font-size:43px;margin:12px 0}
+.heading p{font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#faf9f6;padding:30px 23px;border:1px solid #eee9df}
+.card .icon{font-size:30px;color:var(--gold)}
+.card h3{font-size:21px;margin:15px 0}
+.card p{font-size:13px}
+.about{
+ background:var(--cream);display:grid;
+ grid-template-columns:1fr 1fr;gap:70px;align-items:center
+}
+.about-art{
+ min-height:370px;background:linear-gradient(145deg,#a9b6a7,#d8d0bf);
+ display:grid;place-items:center;
+ font:italic 32px 'Playfair Display';color:white;padding:30px
+}
+.about h2{font-size:43px;margin:15px 0}
+.about p{margin-bottom:18px;font-size:14px}
+.values{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.value{border-top:2px solid var(--gold);padding-top:20px}
+.value h3{font-size:22px;margin:10px 0}
+.value p{font-size:13px}
+.contact{
+ background:var(--cream);display:grid;
+ grid-template-columns:1fr 1fr;gap:70px
+}
+.contact h2{font-size:43px;margin:15px 0}
+form{background:white;padding:35px;box-shadow:0 10px 30px #00000008}
+label{display:block;font-size:12px;font-weight:600;margin-bottom:15px}
+input,select,textarea{
+ width:100%;padding:13px;margin-top:7px;
+ border:1px solid #ddd;font:14px 'DM Sans';border-radius:3px
+}
+textarea{resize:vertical}
+footer{background:var(--navy);color:white;padding:50px 9% 20px}
+footer h3{color:white;font-size:24px}
+footer p{font-size:13px;color:#cbd4d9;margin-top:10px}
+.footer-bottom{border-top:1px solid #ffffff30;margin-top:35px;padding-top:20px;font-size:11px}
+.menu{display:none}
+@media(max-width:900px){
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .hero{padding:70px 7%;grid-template-columns:1fr}
+ .about,.contact{gap:35px}
+ .features{padding:30px 7%}
+}
+@media(max-width:650px){
+ header{padding:18px 5%}
+ .menu{display:block;background:none;border:0;font-size:25px;color:var(--navy)}
+ nav{display:none;position:absolute;top:75px;left:0;width:100%;background:white;padding:25px;flex-direction:column;align-items:flex-start}
+ nav.open{display:flex}
+ .hero{padding:65px 6%}
+ h1{font-size:49px}
+ .hero-image{min-height:280px}
+ .features{grid-template-columns:1fr}
+ section.content{padding:65px 6%}
+ .cards,.values{grid-template-columns:1fr}
+ .about,.contact{grid-template-columns:1fr}
+ .heading h2,.about h2,.contact h2{font-size:35px}
+ form{padding:22px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">CAPITAL <span>PRIME CARE</span>
+ <small>SUPPORT WITH PURPOSE</small></div>
+ <button class="menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#services">Services</a>
+  <a href="#about">About Us</a>
+  <a href="#values">Our Values</a>
+  <a href="#contact">Contact</a>
+ </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div>
+  <div class="eyebrow">CARE THAT STARTS WITH YOU</div>
+  <h1>Your Goals.<br><em>Your Choices.</em><br>Your Life.</h1>
+  <p>Everyone deserves the opportunity to live with confidence, independence and dignity. We believe support should be built around you, your aspirations and what matters most.</p>
+  <a href="#contact" class="btn">Let's Talk About Your Needs →</a>
+  <div class="status">Business registration status: Application pending.</div>
+ </div>
+ <div class="hero-image">
+  <div class="hero-message">"Support should fit around the person, not the other way around."</div>
+ </div>
+</section>
+
+<div class="features">
+ <div><h3>Person-Centred</h3><p>Your goals guide the support we provide.</p></div>
+ <div><h3>Respect & Dignity</h3><p>Your choices and individuality matter.</p></div>
+ <div><h3>Building Independence</h3><p>Supporting everyday confidence and participation.</p></div>
+</div>
+
+<section class="content" id="services">
+ <div class="heading">
+  <div class="eyebrow">OUR SERVICES</div>
+  <h2>Support for Everyday Life</h2>
+  <p>Practical support designed around individual needs, preferences and goals.</p>
+ </div>
+ <div class="cards">
+  <div class="card"><div class="icon">✦</div><h3>Daily Living</h3><p>Appropriate assistance with everyday activities and routines.</p></div>
+  <div class="card"><div class="icon">⌂</div><h3>Community Participation</h3><p>Support to explore interests, activities and community connections.</p></div>
+  <div class="card"><div class="icon">◎</div><h3>Life Skills</h3><p>Encouraging confidence, practical skills and independence.</p></div>
+  <div class="card"><div class="icon">↗</div><h3>Technology Assistance</h3><p>Everyday digital guidance and basic IT assistance.</p></div>
+ </div>
+ <p style="font-size:11px;margin-top:25px;color:#777">Service availability is subject to registration requirements, business commencement, staff capability and applicable NDIS rules.</p>
+</section>
+
+<section class="content about" id="about">
+ <div class="about-art">People First. Always.</div>
+ <div>
+  <div class="eyebrow">ABOUT CAPITAL PRIME CARE</div>
+  <h2>More Than Support. A Better Way Forward.</h2>
+  <p>At Capital Prime Care, we believe everyone deserves to be heard, respected and supported to pursue their goals.</p>
+  <p>Our approach is built around listening, understanding individual needs and working collaboratively to support meaningful outcomes.</p>
+  <p>We value honesty, reliability, dignity, privacy and continuous improvement.</p>
+  <a href="#contact" class="btn">Contact Our Team →</a>
+ </div>
+</section>
+
+<section class="content" id="values">
+ <div class="heading">
+  <div class="eyebrow">WHAT MATTERS TO US</div>
+  <h2>Our Values</h2>
+  <p>The principles behind every interaction.</p>
+ </div>
+ <div class="values">
+  <div class="value"><h3>01. Respect</h3><p>Every individual deserves dignity, understanding and respect.</p></div>
+  <div class="value"><h3>02. Choice</h3><p>We value personal decisions and individual preferences.</p></div>
+  <div class="value"><h3>03. Trust</h3><p>We believe in honest communication and dependability.</p></div>
+  <div class="value"><h3>04. Growth</h3><p>We encourage learning, confidence and independence.</p></div>
+ </div>
+</section>
+
+<section class="content contact" id="contact">
+ <div>
+  <div class="eyebrow">GET IN TOUCH</div>
+  <h2>Let's Start a Conversation.</h2>
+  <p>Have a question or want to discuss potential support? Send us an enquiry.</p>
+  <br>
+  <p><strong>Capital Prime Care</strong></p>
+  <p>Email: info@capitalprimecare.com.au</p>
+  <p>Service area: To be confirmed</p>
+  <p style="font-size:11px;color:#9b7b4c">Contact details are placeholders and must be verified before launch.</p>
+ </div>
+
+ <form name="enquiry" method="POST" data-netlify="true">
+  <input type="hidden" name="form-name" value="enquiry">
+  <label>Your Name<input type="text" name="name" required></label>
+  <label>Email Address<input type="email" name="email" required></label>
+  <label>Phone Number<input type="tel" name="phone"></label>
+  <label>Enquiry Type
+   <select name="type">
+    <option>General Enquiry</option>
+    <option>Participant Enquiry</option>
+    <option>Family Enquiry</option>
+    <option>Support Coordinator Enquiry</option>
+    <option>Employment Enquiry</option>
+   </select>
+  </label>
+  <label>Message<textarea name="message" rows="4" required></textarea></label>
+  <button class="btn" type="submit">Submit Enquiry →</button>
+  <p style="font-size:10px;margin-top:15px">Please do not include sensitive medical information in this form.</p>
+ </form>
+</section>
+</main>
+
+<footer>
+ <h3>CAPITAL PRIME CARE</h3>
+ <p>Support with purpose. Respect in every interaction.</p>
+ <p>Registration application pending.</p>
+ <div class="footer-bottom">© <span id="year"></span> Capital Prime Care. All rights reserved.</div>
+</footer>
+
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+
+</body>
+</html>
